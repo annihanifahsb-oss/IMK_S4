@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JASTEF - Website Transaksi Hani</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .navbar-brand { font-weight: bold; letter-spacing: 1px; }
+        .promo-banner { background: linear-gradient(135deg, #4e73df 0%, #224abe 100%); border-radius: 12px; }
+        .hcall { transition: transform 0.2s ease, box-shadow 0.2s ease; cursor: pointer; border: 1px solid #e3e6f0; background: white; }
+        .hcall:hover { transform: translateY(-5px); box-shadow: 0 .5rem 1.5rem rgba(0,0,0,0.1)!important; border-color: #4e73df; }
+        
+        /* Gaya Struk Bukti Transaksi Kasir JASTEF */
+        .struk-bukti { background: #ffffff; border: 1px dashed #cccccc; border-radius: 8px; font-family: 'Courier New', Courier, monospace; }
+        
+        @media (min-width: 768px) {
+            .modal-split { display: flex; }
+            .modal-form-area { flex: 1; padding-right: 20px; border-right: 1px solid #e3e6f0; }
+            .modal-support-area { width: 300px; padding-left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a class="navbar-brand text-uppercase" href="#">JASTEF</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#">BERANDA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalTestimoni">TESTIMONI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalPusatBantuan">FAQ / PUSAT BANTUAN</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="bg-light py-3 border-bottom text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="input-group shadow-sm">
+                        <span class="input-group-text bg-white border-end-0">Cari</span>
+                        <input type="text" class="form-control border-start-0" placeholder="Ketik: 'pulsa', 'bank', atau 'tagihan'..." id="inputCari">
+                        <button class="btn btn-primary px-4" type="button" onclick="cariLayanan()">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-4">
+        <div class="promo-banner p-4 p-md-5 text-white shadow position-relative overflow-hidden">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <span class="badge bg-danger mb-2 px-3 py-2 text-uppercase fw-bold">Promo Spesial</span>
+                    <h1 class="display-6 fw-bold">Promo Diskon Admin!</h1>
+                    <p class="lead text-white-50">Nikmati potongan biaya hingga 50% khusus minggu ini di JASTEF.</p>
+                    <button class="btn btn-light btn-lg fw-bold text-primary mt-2" data-bs-toggle="modal" data-bs-target="#modalDetailPromo">Gunakan Promo Sekarang</button>
+                </div>
+                <div class="col-md-4 text-center d-none d-md-block">
+                    <i class="bi bi-gift" style="font-size: 7rem; opacity: 0.3;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <h5 class="fw-bold mb-4" style="color: #444; border-left: 5px solid #0d6efd; padding-left: 15px;">LAYANAN UTAMA</h5>
+        <div class="row g-3">
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm border-0 hcall" data-bs-toggle="modal" data-bs-target="#modalTransferBank">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-primary"><i class="bi bi-bank" style="font-size: 2.5rem;"></i></div>
+                        <h6 class="fw-bold mb-0">Bank</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm border-0 hcall" data-bs-toggle="modal" data-bs-target="#modalEWallet">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-success"><i class="bi bi-wallet2" style="font-size: 2.5rem;"></i></div>
+                        <h6 class="fw-bold mb-0">E-Wallet</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm border-0 hcall" data-bs-toggle="modal" data-bs-target="#modalPulsaData">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-warning"><i class="bi bi-phone-vibrate" style="font-size: 2.5rem;"></i></div>
+                        <h6 class="fw-bold mb-0">Paket Data & Pulsa</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card h-100 shadow-sm border-0 hcall" data-bs-toggle="modal" data-bs-target="#modalPembayaranTagihan">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-info"><i class="bi bi-receipt" style="font-size: 2.5rem;"></i></div>
+                        <h6 class="fw-bold mb-0">Pembayaran Tagihan</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-5 mb-5">
+        <h5 class="fw-bold mb-3 text-muted">SECTION BERITA TERBARU</h5>
+        <div class="row g-4">
+            <div class="col-md-7">
+                <div class="p-4 bg-dark text-white rounded-3 shadow">
+                    <h4 class="fw-bold mb-2">Jaster Hadirkan TOP-UP Game Tercepat</h4>
+                    <p class="small text-white-50">Sistem otomatis 24 jam. Diamond dan Voucher langsung masuk ke ID game Anda dalam hitungan detik.</p>
+                    <button class="btn btn-outline-warning btn-sm" data-bs-toggle="modal" data-bs-target="#modalTopUpGame">Lihat Game</button>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="card border-0 bg-light shadow-sm h-100">
+                    <div class="card-body">
+                        <h6 class="fw-bold"><i class="bi bi-star-fill text-warning"></i> Testimoni</h6>
+                        <p class="small fst-italic text-muted">"Layanannya sangat membantu, transfer bank di JASTEF beneran tanpa admin kalau lagi promo!"</p>
+                        <small class="fw-bold">- Pelanggan Setia</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-auto border-top bg-white pt-4">
+        <div class="container">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <h6 class="fw-bold text-uppercase">Alamat Offline Store Jaster</h6>
+                    <p class="small text-muted">Kisaran, Asahan, Sumatera Utara.<br>(Dekat area Kampus / Kos mahasiswa).</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h6 class="fw-bold text-uppercase">Bantuan Cepat</h6>
+                    <p class="small text-muted">Hubungi admin kami jika ada kendala transaksi.</p>
+                </div>
+            </div>
+            <div class="py-3 border-top text-center">
+                <p class="small text-muted mb-0">Copyright 2026 - <strong>JASTEF</strong> | Sistem Informasi SI-4H</p>
+            </div>
+        </div>
+    </footer>
+
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 999;">
+        <button class="btn btn-primary rounded-pill shadow-lg px-4 py-2 fw-bold" data-bs-toggle="modal" data-bs-target="#modalChatbot">
+            <i class="bi bi-chat-dots-fill me-2"></i>Chat Asisten
+        </button>
+    </div>
+
+    <!-- MODAL SUKSES -->
+    <div class="modal fade" id="modalSuksesPromo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content text-center p-4 shadow border-0">
+                <div class="text-success mb-2"><i class="bi bi-check-circle-fill" style="font-size: 3rem;"></i></div>
+                <h4 class="fw-bold text-success mb-3">TRANSAKSI BERHASIL!</h4>
+                <div class="struk-bukti p-3 text-start mb-3 small" id="tampilanStruk"></div>
+                <button class="btn btn-success btn-sm w-100 fw-bold" data-bs-dismiss="modal">Selesai & Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DETAIL PROMO -->
+    <div class="modal fade" id="modalDetailPromo" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-danger text-white py-3">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-ticket-perforated me-2"></i>Klaim Voucher Diskon JASTEF</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4 bg-light">
+                    <div class="d-flex flex-column gap-3 mb-3">
+                        <div class="p-3 bg-white border rounded shadow-sm hcall text-start" onclick="prosesTransaksiBerhasil('Klaim Promo', 'Potongan Admin 50%', 'Voucher Mingguan')">
+                            <span class="badge bg-danger mb-1">PROMO MINGGU INI</span>
+                            <h6 class="fw-bold text-dark mb-0">Potongan Biaya Admin 50%</h6>
+                        </div>
+                        <div class="p-3 bg-white border rounded shadow-sm hcall text-start" onclick="prosesTransaksiBerhasil('Klaim Promo', 'Gratis Admin 100%', 'Voucher Mahasiswa')">
+                            <span class="badge bg-success mb-1">KHUSUS KOS & KAMPUS</span>
+                            <h6 class="fw-bold text-dark mb-0">Gratis Biaya Admin 100%</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TRANSFER BANK -->
+    <div class="modal fade" id="modalTransferBank" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-bank me-2 text-primary"></i>Kirim Transfer Bank</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Pilih Bank Tujuan</label>
+                        <select id="inputNamaBank" class="form-select">
+                            <option value="BRI">BRI (Bank Rakyat Indonesia)</option>
+                            <option value="BCA">BCA (Bank Central Asia)</option>
+                            <option value="MANDIRI">Bank Mandiri</option>
+                            <option value="BNI">BNI (Bank Negara Indonesia)</option>
+                            <option value="SUMUT">Bank Sumut</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Nomor Rekening Tujuan</label>
+                        <input type="number" id="inputRekBank" class="form-control" placeholder="Contoh: 123456789">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Masukkan Nominal Transfer (Minimal Rp 20.000)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="number" id="inputNominalBank" class="form-control" min="20000" max="10000000" placeholder="Contoh: 150000">
+                        </div>
+                        <div class="form-text text-muted" style="font-size: 11px;">*Minimal transfer Rp 20.000</div>
+                    </div>
+                    <button class="btn btn-primary w-100 fw-bold mt-2" onclick="validasidanKirim('Bank', 'inputRekBank', 'inputNominalBank')">Konfirmasi Transaksi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL E-WALLET -->
+    <div class="modal fade" id="modalEWallet" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold mb-0"><i class="bi bi-wallet2 me-2"></i>Top-Up E-Wallet JASTEF</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Nomor HP Akun E-Wallet</label>
+                        <input type="number" id="inputHpWallet" class="form-control" placeholder="Contoh: 0812xxxxxxxx">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Pilih Layanan E-Wallet</label>
+                        <select id="inputJenisWallet" class="form-select">
+                            <option value="DANA">DANA</option>
+                            <option value="OVO">OVO</option>
+                            <option value="GOPAY">GOPAY</option>
+                            <option value="SHOPEEPAY">SHOPEEPAY</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Masukkan Nominal Saldo (Rp 10.000 - Rp 10.000.000)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="number" id="inputNominalWallet" class="form-control" min="10000" max="10000000" placeholder="Contoh: 50000">
+                        </div>
+                        <div class="form-text text-muted" style="font-size: 11px;">*Minimal Rp 10.000 dan Maksimal Rp 10.000.000</div>
+                    </div>
+                    <button class="btn btn-success w-100 fw-bold" onclick="validasidanKirim('E-Wallet', 'inputHpWallet', 'inputNominalWallet')">Konfirmasi Top-Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PULSA DATA -->
+    <div class="modal fade" id="modalPulsaData" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-warning text-dark py-3">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-phone-vibrate me-2"></i>Isi Pulsa & Paket Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Nomor Handphone</label>
+                        <input type="number" class="form-control" id="inputHpPulsa" placeholder="Contoh: 0812xxxxxxxx">
+                    </div>
+
+                    <ul class="nav nav-pills nav-justified mb-3" id="pulsaTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="nav-link active fw-bold small" id="tab-pulsa-link" data-bs-toggle="tab" data-bs-target="#panel-pulsa" type="button" role="tab" onclick="setJenisLayanan('Pulsa Regular')">ISI PULSA</button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link fw-bold small" id="tab-data-link" data-bs-toggle="tab" data-bs-target="#panel-data" type="button" role="tab" onclick="setJenisLayanan('Paket Data')">PAKET DATA</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content bg-white p-3 border rounded shadow-sm mb-3">
+                        <div class="tab-pane fade show active" id="panel-pulsa" role="tabpanel">
+                            <label class="form-label small fw-bold">Pilih Nominal Pulsa</label>
+                            <select id="inputNominalPulsaReguler" class="form-select">
+                                <option value="Pulsa 10.000 (Harga Rp 11.500)">Rp 10.000 - (Harga Rp 11.500)</option>
+                                <option value="Pulsa 20.000 (Harga Rp 21.500)">Rp 20.000 - (Harga Rp 21.500)</option>
+                                <option value="Pulsa 50.000 (Harga Rp 51.500)">Rp 50.000 - (Harga Rp 51.500)</option>
+                                <option value="Pulsa 100.000 (Harga Rp 101.500)">Rp 100.000 - (Harga Rp 101.500)</option>
+                            </select>
+                        </div>
+
+                        <div class="tab-pane fade" id="panel-data" role="tabpanel">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Pilih Operator Kartu</label>
+                                <select id="inputOperatorData" class="form-select" onchange="updatePilihanPaketData()">
+                                    <option value="Telkomsel">Telkomsel</option>
+                                    <option value="AXIS">AXIS</option>
+                                    <option value="XL Axiata">XL Axiata</option>
+                                    <option value="Indosat Ooredoo">Indosat Ooredoo</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="form-label small fw-bold">Pilih Paket Data</label>
+                                <select id="inputPaketDataLengkap" class="form-select">
+                                    <!-- Otomatis diisi oleh JS -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="statusJenisLayanan" value="Pulsa Regular">
+                    <button class="btn btn-warning w-100 fw-bold text-dark mt-2" onclick="validasidanKirim('Pulsa/Data', 'inputHpPulsa', 'statusJenisLayanan')">Konfirmasi & Beli Sekarang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PEMBAYARAN TAGIHAN -->
+    <div class="modal fade" id="modalPembayaranTagihan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-info text-white py-3">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-receipt me-2"></i>Pembayaran Tagihan JASTEF</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Pilih Jenis Tagihan</label>
+                        <select id="inputJenisTagihan" class="form-select" onchange="resetCekTagihan()">
+                            <option value="Listrik PLN">PLN / Listrik Postpaid</option>
+                            <option value="BPJS Kesehatan">BPJS Kesehatan</option>
+                            <option value="PDAM / Air">PDAM / Air Bersih</option>
+                            <option value="Telkom IndiHome">Telkom / IndiHome / Wifi</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">ID / Nomor Pelanggan</label>
+                        <div class="input-group">
+                            <input type="number" id="inputIDTagihan" class="form-control" placeholder="Masukkan ID Pelanggan">
+                            <button class="btn btn-dark fw-bold btn-sm" type="button" onclick="cekTagihanPelanggan()">
+                                <i class="bi bi-search me-1"></i> Cek Tagihan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="boxDetailTagihan" class="p-3 bg-light rounded border mb-3 d-none">
+                        <h6 class="fw-bold small text-primary mb-2 border-bottom pb-1"><i class="bi bi-file-earmark-text me-1"></i> DETAIL TAGIHAN</h6>
+                        <table class="table table-sm table-borderless mb-0" style="font-size: 12px;">
+                            <tr>
+                                <td class="fw-bold text-muted" style="width: 40%;">Nama Pelanggan</td>
+                                <td>: <span id="txtNamaPelanggan" class="fw-bold text-dark">-</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-muted">Jumlah Tagihan</td>
+                                <td>: <span id="txtJumlahTagihan" class="fw-bold text-danger">-</span></td>
+                            </tr>
+                            <tr>
+                                <td class="fw-bold text-muted">Biaya Admin Jastef</td>
+                                <td>: <span class="fw-bold text-success">Rp 2.500</span></td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <input type="hidden" id="tagihanNominalHidden" value="">
+                    <input type="hidden" id="tagihanNamaHidden" value="">
+
+                    <button class="btn btn-info w-100 fw-bold text-white mt-2" onclick="validasidanKirim('Tagihan', 'inputIDTagihan', 'inputJenisTagihan')">Konfirmasi Pembayaran</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TOP-UP GAME -->
+    <div class="modal fade" id="modalTopUpGame" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-controller me-2"></i>Top-Up Game Mobile</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Masukkan ID Game</label>
+                        <input type="number" id="inputIDGame" class="form-control" placeholder="Contoh: 12345678 (9901)">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold">Pilih Game & Nominal</label>
+                        <select id="inputNominalGame" class="form-select">
+                            <option value="FF 140 Diamonds">Free Fire - 140 Diamonds (Rp 20.000)</option>
+                            <option value="ML 86 Diamonds">Mobile Legends - 86 Diamonds (Rp 22.000)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-dark w-100 fw-bold mt-3" onclick="validasidanKirim('Top-Up Game', 'inputIDGame', 'inputNominalGame')">Beli Voucher Game</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TESTIMONI -->
+    <div class="modal fade" id="modalTestimoni" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-dark text-white py-3">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-chat-heart-fill text-danger me-2"></i>Testimoni Pelanggan JASTEF</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body modal-split p-4">
+                    <div class="modal-form-area" style="max-height: 350px; overflow-y: auto;">
+                        <h6 class="fw-bold mb-3 text-secondary"><i class="bi bi-stars text-warning me-1"></i> Ulasan Pengguna</h6>
+                        <div class="p-3 rounded bg-light border-start border-primary border-4 mb-3 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold small text-primary">@Andi_Kisaran</span>
+                                <span class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                            </div>
+                            <p class="small mb-0 text-muted fst-italic">"Gak nyangka top-up e-wallet di sini beneran sedetik langsung masuk. Admin Hani ramah banget!"</p>
+                        </div>
+                        <div class="p-3 rounded bg-light border-start border-success border-4 mb-3 shadow-sm">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold small text-success">@Santi_Siahaan</span>
+                                <span class="text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+                            </div>
+                            <p class="small mb-0 text-muted fst-italic">"Bantu banget buat bayar listrik token kosan. Tinggal masukin ID langsung beres ga pake ribet."</p>
+                        </div>
+                    </div>
+                    <div class="modal-support-area bg-light p-3 rounded">
+                        <h6 class="fw-bold text-dark text-uppercase mb-3"><i class="bi bi-pencil-square me-1"></i> Tulis Ulasan Kamu</h6>
+                        <div class="mb-2">
+                            <label class="form-label small fw-bold text-muted mb-1">Nama / Username</label>
+                            <input type="text" id="inputNamaTesti" class="form-control form-control-sm" placeholder="Contoh: @budi_mahasiswa">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold text-muted mb-1">Isi Ulasan Kamu</label>
+                            <textarea id="inputPesanTesti" class="form-control form-control-sm" rows="3" placeholder="Ketik ulasan transaksi disini..."></textarea>
+                        </div>
+                        <button class="btn btn-dark btn-sm w-100 fw-bold py-2 shadow-sm" onclick="kirimTestimoniBaru()">
+                            <i class="bi bi-send-fill me-1"></i> Kirim Testimoni
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PUSAT BANTUAN -->
+    <div class="modal fade" id="modalPusatBantuan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-md modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <h6>Pusat Bantuan JASTEF</h6>
+                    <p class="small text-muted">Hubungi WA Admin: 0812-xxxx-xxxx</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CHATBOT -->
+    <div class="modal fade" id="modalChatbot" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white py-2">
+                    <h6 class="modal-title fw-bold">JASTEF Chat Asisten</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body bg-light" id="chatContainer" style="height: 250px; overflow-y: auto;">
+                    <span class="small">Halo Hani! Ada yang bisa kami bantu?</span>
+                </div>
+                <div class="modal-footer p-2">
+                    <div class="input-group input-group-sm">
+                        <input type="text" id="inputPesanChat" class="form-control" placeholder="Ketik pesan...">
+                        <button class="btn btn-primary" onclick="kirimPesan()"><i class="bi bi-send"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // =========================================================================
+        // 1. KONSTANTA & DATA SIMULASI (UNTUK DEMO SISTEM)
+        // =========================================================================
+        const daftarPaketData = {
+            'Telkomsel': [
+                { teks: 'Internet OMG! 4GB - Rp 34.000', value: 'Tsel OMG! 4GB' },
+                { teks: 'Internet OMG! 10GB - Rp 67.000', value: 'Tsel OMG! 10GB' },
+                { teks: 'Combo Sakti 25GB + Telp - Rp 105.000', value: 'Tsel Combo Sakti 25GB' }
+            ],
+            'AXIS': [
+                { teks: 'AXIS Bronet 2GB (30 Hari) - Rp 25.000', value: 'AXIS Bronet 2GB' },
+                { teks: 'AXIS Bronet 5GB (30 Hari) - Rp 45.000', value: 'AXIS Bronet 5GB' },
+                { teks: 'AXIS Warnet Unlimited (24 Jam) - Rp 6.000', value: 'AXIS Warnet Unlimited' }
+            ],
+            'XL Axiata': [
+                { teks: 'Xtra Combo Mini 2.5GB - Rp 18.000', value: 'XL Xtra Combo 2.5GB' },
+                { teks: 'Xtra HotRod 10GB - Rp 55.000', value: 'XL HotRod 10GB' },
+                { teks: 'Xtra Combo Flex 30GB - Rp 89.000', value: 'XL Combo Flex 30GB' }
+            ],
+            'Indosat Ooredoo': [
+                { teks: 'Freedom Internet 3GB (30 Hari) - Rp 22.000', value: 'Indosat Freedom 3GB' },
+                { teks: 'Freedom Internet 12GB (30 Hari) - Rp 52.000', value: 'Indosat Freedom 12GB' },
+                { teks: 'Freedom Unlimited 30GB - Rp 95.000', value: 'Indosat Unlimited 30GB' }
+            ]
+        };
+
+        const simulasiNamaTagihan = ["Ahmad Fauzi", "Rini Lestari", "Budi Darmawan", "Siti Aminah", "Dewi Sartika"];
+        const simulasiHargaTagihan = {
+            "Listrik PLN": 145000,
+            "BPJS Kesehatan": 70000,
+            "PDAM / Air": 42000,
+            "Telkom IndiHome": 375000
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePilihanPaketData();
+            
+            let inputChat = document.getElementById('inputPesanChat');
+            if (inputChat) {
+                inputChat.addEventListener('keypress', function(event) {
+                    if (event.key === 'Enter') {
+                        kirimPesan();
+                    }
+                });
+            }
+        });
+
+        // =========================================================================
+        // 2. FUNGSI NAVIGASI & PENCALIAN LAYANAN
+        // =========================================================================
+        function cariLayanan() {
+            let kataKunci = document.getElementById('inputCari').value.toLowerCase();
+            if (kataKunci.includes('bank')) {
+                new bootstrap.Modal(document.getElementById('modalTransferBank')).show();
+            } else if (kataKunci.includes('pulsa') || kataKunci.includes('axis') || kataKunci.includes('data') || kataKunci.includes('paket')) {
+                new bootstrap.Modal(document.getElementById('modalPulsaData')).show();
+            } else if (kataKunci.includes('wallet') || kataKunci.includes('dana') || kataKunci.includes('ovo') || kataKunci.includes('gopay') || kataKunci.includes('shopee')) {
+                new bootstrap.Modal(document.getElementById('modalEWallet')).show();
+            } else if (kataKunci.includes('tagihan') || kataKunci.includes('listrik') || kataKunci.includes('pln') || kataKunci.includes('pdam') || kataKunci.includes('bpjs')) {
+                new bootstrap.Modal(document.getElementById('modalPembayaranTagihan')).show();
+            } else if (kataKunci.includes('game') || kataKunci.includes('diamond') || kataKunci.includes('ff') || kataKunci.includes('ml')) {
+                new bootstrap.Modal(document.getElementById('modalTopUpGame')).show();
+            } else {
+                alert("Layanan tidak ditemukan! Coba ketik keyword lain.");
+            }
+        }
+
+        // =========================================================================
+        // 3. LOGIKAL MODAL PULSA & PAKET DATA
+        // =========================================================================
+        function setJenisLayanan(jenis) {
+            document.getElementById('statusJenisLayanan').value = jenis;
+        }
+
+        function updatePilihanPaketData() {
+            let operator = document.getElementById('inputOperatorData').value;
+            let selectPaket = document.getElementById('inputPaketDataLengkap');
+            
+            if (!selectPaket) return;
+            selectPaket.innerHTML = "";
+            
+            daftarPaketData[operator].forEach(paket => {
+                let opsi = document.createElement('option');
+                opsi.value = `${operator} - ${paket.value}`;
+                opsi.text = paket.teks;
+                selectPaket.appendChild(opsi);
+            });
+        }
+
+        // =========================================================================
+        // 4. LOGIKAL MODAL PEMBAYARAN TAGIHAN
+        // =========================================================================
+        function cekTagihanPelanggan() {
+            let idPel = document.getElementById('inputIDTagihan').value.trim();
+            let jenis = document.getElementById('inputJenisTagihan').value;
+
+            if (idPel === "") {
+                alert("Silakan isi ID / Nomor Pelanggan terlebih dahulu!");
+                return;
+            }
+
+            let indexAcak = Math.floor((idPel % 5)); 
+            let namaHasil = simulasiNamaTagihan[indexAcak] || "Pelanggan Jastef Store";
+            let nominalTagihan = simulasiHargaTagihan[jenis];
+            let totalBayar = nominalTagihan + 2500; 
+
+            document.getElementById('txtNamaPelanggan').innerText = namaHasil;
+            document.getElementById('txtJumlahTagihan').innerText = "Rp " + nominalTagihan.toLocaleString('id-ID');
+            document.getElementById('boxDetailTagihan').classList.remove('d-none');
+
+            document.getElementById('tagihanNominalHidden').value = "Rp " + totalBayar.toLocaleString('id-ID') + " (Inc. Admin)";
+            document.getElementById('tagihanNamaHidden').value = namaHasil;
+        }
+
+        function resetCekTagihan() {
+            let box = document.getElementById('boxDetailTagihan');
+            if (box) box.classList.add('d-none');
+            document.getElementById('tagihanNominalHidden').value = "";
+            document.getElementById('tagihanNamaHidden').value = "";
+        }
+
+        // =========================================================================
+        // 5. VALIDATOR UTAMA TRANSAKSI
+        // =========================================================================
+        function validasidanKirim(layanan, idInputTarget, idNominalTarget) {
+            let targetNo = document.getElementById(idInputTarget).value.trim();
+            let targetProduk = document.getElementById(idNominalTarget).value;
+
+            if (targetNo === "") {
+                alert("Silakan isi nomor tujuan / ID Akun terlebih dahulu!");
+                return;
+            }
+
+            if (layanan === 'Bank') {
+                let nominalMurni = parseInt(targetProduk);
+                if (isNaN(nominalMurni) || nominalMurni < 20000) {
+                    alert("Nominal transfer bank minimal Rp 20.000!");
+                    return;
+                }
+                let namaBank = document.getElementById('inputNamaBank').value;
+                targetProduk = 'Rp ' + nominalMurni.toLocaleString('id-ID');
+                targetNo = `${namaBank} (${targetNo})`;
+            }
+
+            if (layanan === 'E-Wallet') {
+                let nominalMurni = parseInt(targetProduk);
+                if (isNaN(nominalMurni) || nominalMurni < 10000) {
+                    alert("Nominal top-up minimal Rp 10.000!");
+                    return;
+                }
+                let formatRupiah = 'Rp ' + nominalMurni.toLocaleString('id-ID');
+                let jenisWallet = document.getElementById('inputJenisWallet').value;
+                targetProduk = `${jenisWallet} - ${formatRupiah}`;
+            }
+
+            if (layanan === 'Pulsa/Data') {
+                if (targetProduk === 'Pulsa Regular') {
+                    layanan = 'Pulsa Reguler';
+                    targetProduk = document.getElementById('inputNominalPulsaReguler').value;
+                } else {
+                    layanan = 'Paket Data Internet';
+                    targetProduk = document.getElementById('inputPaketDataLengkap').value;
+                }
+            }
+
+            if (layanan === 'Tagihan') {
+                let nominalHidden = document.getElementById('tagihanNominalHidden').value;
+                let namaHidden = document.getElementById('tagihanNamaHidden').value;
+
+                if (nominalHidden === "") {
+                    alert("Silakan klik tombol 'Cek Tagihan' terlebih dahulu!");
+                    return;
+                }
+                layanan = `Tagihan ${targetProduk}`;
+                targetNo = `${targetNo} an. ${namaHidden}`;
+                targetProduk = nominalHidden;
+            }
+
+            let modalAktif = document.querySelector('.modal.show');
+            if (modalAktif) {
+                let instance = bootstrap.Modal.getInstance(modalAktif) || new bootstrap.Modal(modalAktif);
+                instance.hide();
+            }
+
+            document.getElementById(idInputTarget).value = "";
+            resetCekTagihan();
+            prosesTransaksiBerhasil(layanan, targetProduk, targetNo);
+        }
+
+        function kirimTestimoniBaru() {
+            let nama = document.getElementById('inputNamaTesti').value.trim();
+            let pesan = document.getElementById('inputPesanTesti').value.trim();
+
+            if (nama === "" || pesan === "") {
+                alert("Silakan isi ulasan dengan lengkap!");
+                return;
+            }
+
+            let mTesti = bootstrap.Modal.getInstance(document.getElementById('modalTestimoni'));
+            if (mTesti) mTesti.hide();
+
+            prosesTransaksiBerhasil('Publikasi Testimoni', 'Rating Bintang 5', nama);
+        }
+
+        function prosesTransaksiBerhasil(layanan, produk, tujuan) {
+            let waktuSekarang = new Date();
+            let tanggalStr = waktuSekarang.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            let jamStr = waktuSekarang.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+            let noReferensi = 'JS-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('tampilanStruk').innerHTML = `
+                ========================================<br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<b>JASTEF: Mini_House</b><br>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Kisaran, Asahan, Sumut<br>
+                ========================================<br>
+                <b>No. Ref&nbsp;&nbsp;:</b> ${noReferensi}<br>
+                <b>Waktu&nbsp;&nbsp;&nbsp;&nbsp;:</b> ${tanggalStr}, ${jamStr}<br>
+                <b>Layanan&nbsp;:</b> ${layanan}<br>
+                <b>Tujuan&nbsp;&nbsp;:</b> ${tujuan}<br>
+                <b>Produk&nbsp;&nbsp;:</b> ${produk}<br>
+                ----------------------------------------<br>
+                <b>STATUS&nbsp;&nbsp;: <span class="text-success">BERHASIL / SUKSES</span></b><br>
+                ========================================<br>
+                <center>Terima Kasih Atas Kepercayaan Anda!</center>
+            `;
+
+            setTimeout(() => {
+                new bootstrap.Modal(document.getElementById('modalSuksesPromo')).show();
+            }, 400);
+        }
+
+        function kirimPesan() {
+            let input = document.getElementById('inputPesanChat');
+            let container = document.getElementById('chatContainer');
+            
+            if (input.value.trim() !== "") {
+                container.innerHTML += `<div class="p-2 bg-primary text-white rounded mb-2 ms-auto text-end" style="max-width: 80%; font-size:12px;">${input.value}</div>`;
+                container.scrollTop = container.scrollHeight;
+                input.value = "";
+                
+                setTimeout(() => {
+                    container.innerHTML += `<div class="p-2 bg-white rounded mb-2 border text-muted" style="max-width: 80%; font-size:12px;">Maaf Hani, koneksi jaringan asisten sedang sibuk!</div>`;
+                    container.scrollTop = container.scrollHeight;
+                }, 800);
+            }
+        }
+    </script>
+</body>
+</html>
